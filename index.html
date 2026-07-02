@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - M. Rizal Madany</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-padding-none {
+                padding: 0 !important;
+            }
+            .shadow-custom {
+                box-shadow: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            @page {
+                size: A4;
+                margin: 12mm 15mm 12mm 15mm;
+            }
+        }
+        
+        .shadow-custom {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        
+        [contenteditable="true"]:hover {
+            outline: 2px dashed #3b82f6;
+            background-color: rgba(59, 130, 246, 0.05);
+            border-radius: 4px;
+        }
+        
+        [contenteditable="true"]:focus {
+            outline: 2px solid #2563eb;
+            background-color: rgba(59, 130, 246, 0.02);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 antialiased min-h-screen transition-colors duration-200">
+
+    <!-- Control Panel (Hidden on Print) -->
+    <div class="no-print sticky top-0 z-50 bg-white border-b border-slate-200 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm">MR</span>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-sm md:text-base">CV Builder & Editor Interaktif</h1>
+                    <p class="text-xs text-slate-500">Sesuaikan data diri Anda langsung di halaman ini sebelum dicetak</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Theme Selectors -->
+                <div class="flex items-center bg-slate-100 rounded-lg p-1 space-x-1">
+                    <button onclick="setTheme('theme-navy')" class="w-6 h-6 rounded-full bg-slate-900 border-2 border-white focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500" title="Navy Theme"></button>
+                    <button onclick="setTheme('theme-emerald')" class="w-6 h-6 rounded-full bg-emerald-700 border-2 border-white focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500" title="Emerald Theme"></button>
+                    <button onclick="setTheme('theme-slate')" class="w-6 h-6 rounded-full bg-slate-600 border-2 border-white focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500" title="Slate Theme"></button>
+                </div>
+                
+                <!-- Edit Toggle Button -->
+                <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none transition-colors">
+                    <svg class="w-4 h-4 mr-1 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    <span>Mode Edit: Aktif</span>
+                </button>
+                
+                <!-- Print/PDF Button -->
+                <button onclick="window.print()" class="flex items-center px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 focus:outline-none transition-colors shadow-sm">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Banner (Hidden on Print) -->
+    <div id="editAlert" class="no-print max-w-5xl mx-auto px-4 mt-4">
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded-r-lg flex justify-between items-start">
+            <div class="flex space-x-2">
+                <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                <div>
+                    <p class="text-xs font-semibold text-blue-800">💡 Tips Kustomisasi:</p>
+                    <p class="text-xs text-blue-700 mt-0.5">Semua teks pada CV di bawah dapat Anda klik dan edit langsung. Anda juga bisa mengunggah foto Anda dengan mengklik lingkaran foto profil.</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('editAlert').remove()" class="text-blue-500 hover:text-blue-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+        </div>
+    </div>
+
+    <!-- MAIN CV CONTAINER -->
+    <div class="max-w-[210mm] mx-auto my-6 bg-white shadow-custom print-padding-none print:shadow-none print:my-0 transition-all duration-300">
+        
+        <!-- Theme Variable Styling Layer -->
+        <div id="theme-root" class="theme-navy grid grid-cols-1 md:grid-cols-12 min-h-[297mm]">
+            
+            <!-- LEFT COLUMN (Sidebar - 35% Width) -->
+            <!-- Tailwind arbitrary class mapping: Col-span 4 for layout -->
+            <div class="md:col-span-4 bg-slate-900 text-white p-6 md:p-8 flex flex-col justify-between sidebar-theme transition-colors duration-300">
+                <div>
+                    <!-- Profile Photo Container -->
+                    <div class="relative group flex flex-col items-center justify-center mb-6">
+                        <div class="relative w-36 h-36 rounded-full overflow-hidden border-4 border-slate-700 bg-slate-800 shadow-md group-hover:border-blue-500 transition-all cursor-pointer" onclick="triggerPhotoUpload()">
+                            <img id="profileImage" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%2364748b' viewBox='0 0 24 24'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" class="w-full h-full object-cover" alt="Foto M. Rizal Madany">
+                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
+                                <span class="text-xs text-white text-center font-medium px-2">Ganti Foto <br>(Format JPG/PNG)</span>
+                            </div>
+                        </div>
+                        <input type="file" id="photoInput" class="hidden" accept="image/*" onchange="handlePhotoUpload(event)">
+                    </div>
+
+                    <!-- Personal Information Section -->
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 border-b border-slate-700 pb-1.5 mb-3 section-title-left">Kontak Utama</h2>
+                            <ul class="space-y-3 text-xs text-slate-300">
+                                <li class="flex items-start">
+                                    <svg class="w-4 h-4 mr-2.5 text-blue-400 mt-0.5 flex-shrink-0 theme-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                    <span class="break-all" contenteditable="true" id="field-phone">085857294233</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-4 h-4 mr-2.5 text-blue-400 mt-0.5 flex-shrink-0 theme-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    <span class="break-all" contenteditable="true" id="field-email">m.rizalmadany12344@gmail.com</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-4 h-4 mr-2.5 text-blue-400 mt-0.5 flex-shrink-0 theme-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <span contenteditable="true" id="field-address">Dukuh Sumbernongko, RT. 14, RW. 17, Desa Pagak, Kecamatan Pagak, Kabupaten Malang</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-4 h-4 mr-2.5 text-blue-400 mt-0.5 flex-shrink-0 theme-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                    <span contenteditable="true" id="field-linkedin" class="text-slate-400 italic">linkedin.com/in/m-rizal-madany (opsional)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Technical & Hard Skills -->
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 border-b border-slate-700 pb-1.5 mb-3 section-title-left">Keahlian Teknis</h2>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span contenteditable="true" id="skill-t1">Microsoft Word</span>
+                                        <span class="text-slate-400">90%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-blue-500 h-full theme-bg" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span contenteditable="true" id="skill-t2">Microsoft Excel</span>
+                                        <span class="text-slate-400">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-blue-500 h-full theme-bg" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span contenteditable="true" id="skill-t3">Administrasi Perkantoran</span>
+                                        <span class="text-slate-400">80%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-blue-500 h-full theme-bg" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span contenteditable="true" id="skill-t4">Analisis Keuangan Dasar</span>
+                                        <span class="text-slate-400">75%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                        <div class="bg-blue-500 h-full theme-bg" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Soft Skills -->
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 border-b border-slate-700 pb-1.5 mb-3 section-title-left">Karakter & Soft Skills</h2>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">Public Speaking</span>
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">Team Leadership</span>
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">Problem Solving</span>
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">Critical Thinking</span>
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">High Adaptability</span>
+                                <span class="px-2.5 py-1 text-[10px] font-semibold tracking-wide uppercase bg-slate-800 rounded text-slate-200 border border-slate-700" contenteditable="true">Interpersonal Comm</span>
+                            </div>
+                        </div>
+
+                        <!-- Hobbies & Interests -->
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 border-b border-slate-700 pb-1.5 mb-3 section-title-left">Minat Personal</h2>
+                            <div class="text-xs text-slate-300 space-y-1" contenteditable="true">
+                                <p>• Menulis & Membaca Ilmiah</p>
+                                <p>• Analisis Manajemen Organisasi</p>
+                                <p>• Riset Keilmuan Sosial-Ekonomi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Sign-off inside sidebar for compact aesthetic -->
+                <div class="pt-8 text-[10px] text-slate-500 border-t border-slate-800">
+                    <p class="font-medium text-slate-400">Verifikasi Informasi:</p>
+                    <p class="italic">"Informasi dalam dokumen ini sepenuhnya benar dan sah dapat dipertanggungjawabkan."</p>
+                    <p class="mt-2 text-right font-semibold text-slate-400" contenteditable="true">Malang, 16 Maret 2025</p>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (Body - 65% Width) -->
+            <div class="md:col-span-8 p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <!-- Header Title Card -->
+                    <div class="mb-6 pb-6 border-b border-slate-100">
+                        <h1 class="text-3.5xl font-extrabold tracking-tight text-slate-900 leading-none mb-1 font-serif flex flex-wrap gap-x-2">
+                            <span contenteditable="true">M. Rizal</span>
+                            <span contenteditable="true" class="text-blue-600 theme-text-color">Madany</span>
+                        </h1>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500" contenteditable="true">
+                            Mahasiswa S1 Manajemen | Spesialisasi Administrasi Perkantoran & Manajemen Sumber Daya Manusia
+                        </p>
+                    </div>
+
+                    <!-- Executive Summary -->
+                    <div class="mb-6">
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-600 mb-2 theme-text-color">Tentang Saya</h2>
+                        <p class="text-xs text-slate-600 leading-relaxed text-justify" contenteditable="true">
+                            Mahasiswa aktif Program Studi S1 Manajemen Universitas Islam Negeri Maulana Malik Ibrahim Malang yang berintegritas tinggi, adaptif, dan berorientasi pada pencapaian tim. Memiliki landasan pendidikan vokasi di bidang Otomatisasi & Tata Kelola Perkantoran yang kuat, dipadukan dengan komitmen pengembangan kepemimpinan di tingkat universitas. Sangat terampil dalam manajemen program kerja, komunikasi interpersonal, serta penyusunan administrasi kesekretariatan organisasi.
+                        </p>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="mb-6">
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-600 mb-3 theme-text-color">Riwayat Pendidikan</h2>
+                        <div class="space-y-3">
+                            <!-- Higher Education -->
+                            <div class="relative pl-4 border-l-2 border-slate-200 hover:border-blue-500 transition-colors">
+                                <span class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600 theme-bg"></span>
+                                <div class="flex justify-between items-start flex-wrap gap-1">
+                                    <h3 class="text-xs font-bold text-slate-900" contenteditable="true">S1 Manajemen - Universitas Islam Negeri Maulana Malik Ibrahim Malang</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600" contenteditable="true">2023 - SEKARANG</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 font-medium" contenteditable="true">Fakultas Ekonomi • Fokus Manajemen Keuangan & SDM</p>
+                            </div>
+                            <!-- Vocational Education -->
+                            <div class="relative pl-4 border-l-2 border-slate-200 hover:border-blue-500 transition-colors">
+                                <span class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600 theme-bg"></span>
+                                <div class="flex justify-between items-start flex-wrap gap-1">
+                                    <h3 class="text-xs font-bold text-slate-900" contenteditable="true">SMK Al-Khozini Malang</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600" contenteditable="true">2020 - 2023</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 font-medium" contenteditable="true">Kompetensi Keahlian Otomatisasi & Tata Kelola Perkantoran (OTKP)</p>
+                            </div>
+                            <!-- Junior High (Kept short for space efficiency) -->
+                            <div class="relative pl-4 border-l-2 border-slate-200 hover:border-blue-500 transition-colors">
+                                <span class="absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-600 theme-bg"></span>
+                                <div class="flex justify-between items-start flex-wrap gap-1">
+                                    <h3 class="text-xs font-bold text-slate-800" contenteditable="true">MTs Nurul Hidayah Malang</h3>
+                                    <span class="text-[10px] font-semibold text-slate-500" contenteditable="true">2017 - 2020</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Experience & Organizational Roles -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-600 theme-text-color">Pengalaman Kepemimpinan & Organisasi</h2>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- High Impact Project 1 -->
+                            <div class="bg-slate-50/50 p-3 rounded-lg border border-slate-100 hover:shadow-sm transition-shadow">
+                                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                                    <h3 class="text-xs font-bold text-slate-950" contenteditable="true">Ketua Pelaksana Pelatihan Analisis Keuangan</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-600 theme-text-color" contenteditable="true">OKTOBER 2024</span>
+                                </div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5" contenteditable="true">HMPS Manajemen UIN Malang</p>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4" contenteditable="true">
+                                    <li>Memimpin kepanitiaan dalam merencanakan, menganggarkan, dan menyelenggarakan program pelatihan berskala fakultas untuk mahasiswa FE.</li>
+                                    <li>Berhasil mengoordinasikan pembagian tugas 5 divisi internal dan menjamin kesiapan narasumber serta materi analisis keuangan secara efisien.</li>
+                                </ul>
+                            </div>
+
+                            <!-- High Impact Project 2 -->
+                            <div class="bg-slate-50/50 p-3 rounded-lg border border-slate-100 hover:shadow-sm transition-shadow">
+                                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                                    <h3 class="text-xs font-bold text-slate-950" contenteditable="true">Musyrif (Dewan Pembimbing Mahasantri)</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600" contenteditable="true">2024 - SEKARANG</span>
+                                </div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5" contenteditable="true">Mabna Al-Muhasibi & Al-Faraby, Pusat Ma'had Al-Jami'ah (MSAA)</p>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4" contenteditable="true">
+                                    <li>Divisi Taklim Afkar: Mengorganisir dan menyelenggarakan forum kajian pembinaan karakter serta pembelajaran keagamaan bagi ratusan mahasantri.</li>
+                                    <li>Bertanggung jawab memelihara kedisiplinan, mediasi konflik internal asrama, dan memfasilitasi adaptasi lingkungan sosial kampus.</li>
+                                </ul>
+                            </div>
+
+                            <!-- High Impact Project 3 -->
+                            <div class="bg-slate-50/50 p-3 rounded-lg border border-slate-100 hover:shadow-sm transition-shadow">
+                                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                                    <h3 class="text-xs font-bold text-slate-950" contenteditable="true">Staf Department Human Resource & Development (HRD)</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600" contenteditable="true">2024</span>
+                                </div>
+                                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5" contenteditable="true">Himpunan Mahasiswa Program Studi (HMPS) Manajemen</p>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc pl-4" contenteditable="true">
+                                    <li>Melaksanakan analisis dan evaluasi rutin kinerja internal pengurus harian serta merancang strategi keharmonisan (bonding) anggota.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Compact History of other Orgs -->
+                            <div>
+                                <h4 class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2">Riwayat Organisasi Lainnya</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600">
+                                    <div class="flex justify-between p-1.5 border-b border-slate-100 hover:bg-slate-50/50 rounded transition-colors" contenteditable="true">
+                                        <span>Sekretaris & Waseksos OSIS (SMK Al-Khozini)</span>
+                                        <span class="font-bold text-slate-400 text-[10px]">2020 - 2022</span>
+                                    </div>
+                                    <div class="flex justify-between p-1.5 border-b border-slate-100 hover:bg-slate-50/50 rounded transition-colors" contenteditable="true">
+                                        <span>Anggota Divisi DIKNAL Halaqah Ilmiah (MSAA)</span>
+                                        <span class="font-bold text-slate-400 text-[10px]">2024</span>
+                                    </div>
+                                    <div class="flex justify-between p-1.5 border-b border-slate-100 hover:bg-slate-50/50 rounded transition-colors" contenteditable="true">
+                                        <span>Anggota Lembaga Kajian LKP2M UIN Malang</span>
+                                        <span class="font-bold text-slate-400 text-[10px]">2024 - SEKARANG</span>
+                                    </div>
+                                    <div class="flex justify-between p-1.5 border-b border-slate-100 hover:bg-slate-50/50 rounded transition-colors" contenteditable="true">
+                                        <span>Anggota LSO Olahraga PMII Moch. Hatta</span>
+                                        <span class="font-bold text-slate-400 text-[10px]">2024 - SEKARANG</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements & Certifications -->
+                    <div>
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-blue-600 mb-3 theme-text-color">Prestasi Unggulan</h2>
+                        <div class="flex items-start bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            <div class="p-1 rounded bg-blue-100 text-blue-600 mr-3 mt-0.5 theme-bg-light theme-text-color">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-900" contenteditable="true">Juara 1 Lomba Cerdas Cermat MUSAMMA</h3>
+                                <p class="text-[11px] text-slate-600" contenteditable="true">Tingkat Kabupaten Malang, diakui atas penguasaan materi pengetahuan kepemudaan, sosial, dan keagamaan (2019).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer verification layout (visible on print correctly) -->
+                <div class="mt-8 pt-4 border-t border-slate-100 flex justify-between items-end text-[10px] text-slate-400">
+                    <p>Dibuat secara digital menggunakan Professional ATS Engine - M. Rizal Madany</p>
+                    <p class="font-medium text-slate-600" contenteditable="true">Tanda Tangan Terlampir (Digital)</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- JS Logic for Theme, Edit Mode, and Image Upload -->
+    <script>
+        // Theme control logic
+        function setTheme(themeName) {
+            const root = document.getElementById('theme-root');
+            root.className = root.className.replace(/theme-[a-z]+/g, themeName);
+            
+            // Apply corresponding Tailwind styles for themes via JavaScript manipulation of visual markers
+            const themeConfigs = {
+                'theme-navy': {
+                    bg: 'bg-slate-900',
+                    accentText: 'text-blue-500',
+                    accentBg: 'bg-blue-600',
+                    border: 'border-blue-500',
+                    lightBg: 'bg-blue-100'
+                },
+                'theme-emerald': {
+                    bg: 'bg-emerald-950',
+                    accentText: 'text-emerald-600',
+                    accentBg: 'bg-emerald-600',
+                    border: 'border-emerald-500',
+                    lightBg: 'bg-emerald-100'
+                },
+                'theme-slate': {
+                    bg: 'bg-slate-800',
+                    accentText: 'text-slate-600',
+                    accentBg: 'bg-slate-600',
+                    border: 'border-slate-500',
+                    lightBg: 'bg-slate-100'
+                }
+            };
+            
+            const config = themeConfigs[themeName];
+            
+            // Update Sidebar colors
+            const sidebar = document.querySelector('.sidebar-theme');
+            sidebar.className = `md:col-span-4 p-6 md:p-8 flex flex-col justify-between sidebar-theme transition-colors duration-300 ${config.bg} text-white`;
+            
+            // Update Title texts
+            const textThemes = document.querySelectorAll('.theme-text-color');
+            textThemes.forEach(el => {
+                // remove existing theme text classes
+                el.classList.remove('text-blue-600', 'text-emerald-600', 'text-slate-600');
+                el.classList.add(config.accentText);
+            });
+            
+            // Update Title borders/colors in Left Sidebar
+            const leftTitles = document.querySelectorAll('.section-title-left');
+            leftTitles.forEach(el => {
+                el.classList.remove('text-blue-400', 'text-emerald-400', 'text-slate-400');
+                if(themeName === 'theme-navy') el.classList.add('text-blue-400');
+                if(themeName === 'theme-emerald') el.classList.add('text-emerald-400');
+                if(themeName === 'theme-slate') el.classList.add('text-slate-300');
+            });
+            
+            // Update icons inside lists
+            const icons = document.querySelectorAll('.theme-icon');
+            icons.forEach(el => {
+                el.classList.remove('text-blue-400', 'text-emerald-400', 'text-slate-400');
+                if(themeName === 'theme-navy') el.classList.add('text-blue-400');
+                if(themeName === 'theme-emerald') el.classList.add('text-emerald-400');
+                if(themeName === 'theme-slate') el.classList.add('text-slate-300');
+            });
+
+            // Update Progress bars
+            const progressBars = document.querySelectorAll('.theme-bg');
+            progressBars.forEach(el => {
+                el.className = `h-full theme-bg ${config.accentBg}`;
+            });
+            
+            // Update small highlight badges
+            const badges = document.querySelectorAll('.theme-bg-light');
+            badges.forEach(el => {
+                el.classList.remove('bg-blue-100', 'bg-emerald-100', 'bg-slate-100');
+                el.classList.add(config.lightBg);
+            });
+        }
+
+        // Toggle Edit Mode
+        let isEditMode = true; // Enabled by default
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editableElements = document.querySelectorAll('[contenteditable]');
+            const btn = document.getElementById('editToggleBtn');
+            
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+            });
+            
+            if (isEditMode) {
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 mr-1 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    <span>Mode Edit: Aktif</span>
+                `;
+                btn.classList.add('border-blue-300', 'bg-blue-50');
+            } else {
+                btn.innerHTML = `
+                    <svg class="w-4 h-4 mr-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>Mode Edit: Nonaktif</span>
+                `;
+                btn.classList.remove('border-blue-300', 'bg-blue-50');
+            }
+        }
+
+        // Image Upload Handlers
+        function triggerPhotoUpload() {
+            if (isEditMode) {
+                document.getElementById('photoInput').click();
+            } else {
+                alert("Silakan aktifkan 'Mode Edit' terlebih dahulu untuk mengganti foto.");
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
